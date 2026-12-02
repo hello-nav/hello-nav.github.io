@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 
 <head>
   <meta charset="utf-8" />
@@ -27,35 +27,38 @@
   <meta name="msapplication-TileColor" content="#FFFFFF">
   <meta name="msapplication-TileImage" content="/favicon/favicon-144.png">
   <meta name="theme-color" content="#f6f7f9">
+  <style>html,body{background-color:#f6f7f9}html[data-theme=dark],html[data-theme=dark] body{background-color:#1e1e1e}</style>
   <!-- Chrome for Android -->
   <link rel="icon" sizes="192x192" href="/favicon/favicon-192.png">
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="description" content="A purely front-end development navigation" />
   <link rel="manifest" href="/manifest.json" />
   <title>Hello Nav!</title>
-  <style>
-    .skip-link {
-      position: absolute;
-      top: -100px;
-      left: 0;
-      background: #000000;
-      color: white;
-      padding: 8px;
-      z-index: 100;
-      font-family: 'bi';
+  <style>.skip-link{color:#fff;z-index:100;background:#000;padding:8px;font-family:bi;position:absolute;top:-100px;left:0}.skip-link:focus{top:0}</style>
+  <script>if (document.documentElement) {
+  var isDarkTheme = false
+  try {
+    var savedTheme = window.localStorage.getItem('__THEME__')
+    isDarkTheme = savedTheme === 'dark' || savedTheme === 'theme--dark'
+    // Normalize preferences saved before the root used data-theme.
+    if (savedTheme === 'theme--dark' || savedTheme === '') {
+      window.localStorage.setItem('__THEME__', isDarkTheme ? 'dark' : 'light')
     }
+  } catch (_) {
+    // Storage may be unavailable in hardened privacy modes; light is safe.
+  }
 
-    .skip-link:focus {
-      top: 0;
-    }
-
-  </style>
-  <script src="/setup.js"></script>
-  
-  <script type="module" crossorigin src="/assets/index.27fef243.js"></script>
-  <link rel="modulepreload" href="/assets/lib.41388907.js">
-  <link rel="modulepreload" href="/assets/model.89ae0426.js">
-  <link rel="stylesheet" href="/assets/index.c267e901.css">
+  document.documentElement.dataset.theme = isDarkTheme ? 'dark' : 'light'
+  if (isDarkTheme) {
+    document.querySelector('meta[name="theme-color"]').setAttribute('content', 'rgba(45, 46, 48, 0.9)')
+  }
+}
+</script>
+  <script type="module" crossorigin src="/assets/index-CQ-0WNX6.js"></script>
+  <link rel="modulepreload" crossorigin href="/assets/rolldown-runtime-Dl_DZoUm.js">
+  <link rel="modulepreload" crossorigin href="/assets/lib-Lwuywp56.js">
+  <link rel="modulepreload" crossorigin href="/assets/model-C4n3OJOU.js">
+  <link rel="stylesheet" crossorigin href="/assets/index-BqlLjfE6.css">
 </head>
 
 <body>
@@ -63,7 +66,6 @@
   <a class="skip-link" href="#root">Skip to main</a>
   <div id="root"></div>
   <h1 style="color: transparent">Hello Nav</h1>
-  
 </body>
 
 </html>
